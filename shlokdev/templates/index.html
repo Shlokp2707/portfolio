@@ -34,50 +34,8 @@
     color: var(--white);
     font-family: 'Exo 2', sans-serif;
     overflow-x: hidden;
-    cursor: none;
+    
   }
-
-  /* ═══════════════════════════════════════
-     CUSTOM CURSOR
-  ═══════════════════════════════════════ */
-  #cursor {
-    position: fixed; top:0; left:0;
-    width: 12px; height: 12px;
-    background: var(--neon-orange);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99999;
-    transform: translate(-50%,-50%);
-    transition: width 0.2s, height 0.2s, background 0.2s;
-    box-shadow: 0 0 20px var(--neon-orange), 0 0 60px var(--neon-orange-glow);
-    mix-blend-mode: screen;
-  }
-
-  #cursor-ring {
-    position: fixed; top:0; left:0;
-    width: 44px; height: 44px;
-    border: 1px solid rgba(255,106,0,0.6);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99998;
-    transform: translate(-50%,-50%);
-    transition: all 0.12s cubic-bezier(.23,1,.32,1);
-    box-shadow: 0 0 15px rgba(255,106,0,0.3);
-  }
-
-  #cursor-trail {
-    position: fixed; top:0; left:0;
-    width: 6px; height: 6px;
-    background: var(--neon-green);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99997;
-    transform: translate(-50%,-50%);
-    opacity: 0.7;
-    filter: blur(2px);
-  }
-
-  body:hover #cursor { opacity:1; }
 
   /* ═══════════════════════════════════════
      SCROLL PROGRESS
@@ -368,7 +326,7 @@
     text-transform: uppercase;
     text-decoration: none;
     overflow: hidden;
-    cursor: none;
+    
     transition: all 0.3s ease;
     box-shadow: 0 0 25px rgba(255,106,0,0.4), 0 4px 20px rgba(0,0,0,0.5);
   }
@@ -404,7 +362,7 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     text-decoration: none;
-    cursor: none;
+    
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -748,7 +706,7 @@
     font-family: 'Space Mono', monospace;
     letter-spacing: 1px;
     transition: all 0.2s;
-    cursor: none;
+    
   }
 
   .tech-tag:hover {
@@ -1185,7 +1143,7 @@
     text-decoration: none;
     font-size: 0.8rem;
     transition: all 0.2s;
-    cursor: none;
+    
   }
 
   .project-link:hover {
@@ -1329,7 +1287,7 @@
     border-radius: 8px;
     margin-bottom: 1rem;
     transition: all 0.3s ease;
-    cursor: none;
+    
     text-decoration: none;
   }
 
@@ -1387,7 +1345,7 @@
     font-weight: 300;
     outline: none;
     transition: all 0.3s ease;
-    cursor: none;
+    
   }
 
   .form-group input:focus,
@@ -1420,7 +1378,7 @@
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    cursor: none;
+    
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -1475,7 +1433,7 @@
     color: rgba(240,240,240,0.5);
     font-size: 1rem;
     text-decoration: none;
-    cursor: none;
+    
     transition: all 0.3s ease;
   }
 
@@ -1621,10 +1579,6 @@
 </head>
 <body>
 
-<!-- CUSTOM CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<div id="cursor-trail"></div>
 
 <!-- SCROLL PROGRESS -->
 <div id="scroll-progress"></div>
@@ -1739,6 +1693,8 @@
 </section>
 
 <div class="neon-divider"></div>
+
+<div id="main-sections-wrapper">
 
 <!-- ═══════════════════════════════════════
      ABOUT
@@ -2396,17 +2352,18 @@ email alerts.</div>
 
       <div class="reveal">
         <div class="contact-form">
+          {% csrf_token %}
           <div class="form-group">
-            <input type="text" placeholder="Your Name ">
+            <input type="text" id="contact-name" placeholder="Your Name ">
           </div>
           <div class="form-group">
-            <input type="email" placeholder="Your Email // shlok@example.com">
+            <input type="email" id="contact-email" placeholder="Your Email // shlok@example.com">
           </div>
           <div class="form-group">
-            <input type="text" placeholder="Subject // Let's build something amazing">
+            <input type="text" id="contact-subject" placeholder="Subject // Let's build something amazing">
           </div>
           <div class="form-group">
-            <textarea placeholder="Your Message // Tell me about your project, idea, or how we can collaborate..."></textarea>
+            <textarea id="contact-message" placeholder="Your Message // Tell me about your project, idea, or how we can collaborate..."></textarea>
           </div>
           <button class="btn-send">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -2417,6 +2374,7 @@ email alerts.</div>
     </div>
   </div>
 </section>
+</div>
 
 <!-- ═══════════════════════════════════════
      FOOTER
@@ -2442,52 +2400,6 @@ email alerts.</div>
      JAVASCRIPT
 ═══════════════════════════════════════ -->
 <script>
-// ═══════════════════
-// CURSOR
-// ═══════════════════
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursor-ring');
-const cursorTrail = document.getElementById('cursor-trail');
-let mx = 0, my = 0, rx = 0, ry = 0, tx = 0, ty = 0;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-});
-
-function animateCursor() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  tx += (mx - tx) * 0.06;
-  ty += (my - ty) * 0.06;
-  cursorRing.style.left = rx + 'px';
-  cursorRing.style.top = ry + 'px';
-  cursorTrail.style.left = tx + 'px';
-  cursorTrail.style.top = ty + 'px';
-  requestAnimationFrame(animateCursor);
-}
-animateCursor();
-
-document.querySelectorAll('a,button,.stat-card,.skill-card,.tech-tag,.project-card,.exp-card,.achievement-card,.contact-info-item,.timeline-card,.social-btn').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '20px';
-    cursor.style.height = '20px';
-    cursor.style.background = '#ffd700';
-    cursorRing.style.width = '60px';
-    cursorRing.style.height = '60px';
-    cursorRing.style.borderColor = 'rgba(255,215,0,0.6)';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '12px';
-    cursor.style.height = '12px';
-    cursor.style.background = 'var(--neon-orange)';
-    cursorRing.style.width = '44px';
-    cursorRing.style.height = '44px';
-    cursorRing.style.borderColor = 'rgba(255,106,0,0.6)';
-  });
-});
-
 // ═══════════════════
 // CLICK RIPPLE
 // ═══════════════════
@@ -2555,13 +2467,39 @@ const canvas = document.getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
 let W = canvas.width = window.innerWidth;
 let H = canvas.height = window.innerHeight;
+let totalHeight = H * 3;
 let mouseX = W / 2, mouseY = H / 2;
 let clicking = false;
 
-window.addEventListener('resize', () => {
+function updateDimensions() {
   W = canvas.width = window.innerWidth;
   H = canvas.height = window.innerHeight;
+  const wrapper = document.getElementById('main-sections-wrapper');
+  totalHeight = Math.max(
+    document.documentElement.scrollHeight,
+    wrapper ? (wrapper.offsetTop + wrapper.scrollHeight) : H * 3
+  );
+}
+window.addEventListener('resize', updateDimensions);
+window.addEventListener('load', () => {
+  updateDimensions();
+  // Redistribute all background elements across the fully loaded totalHeight
+  if (typeof particles !== 'undefined') {
+    particles.forEach(p => { 
+      if (!p.burst) {
+        p.y = Math.random() * totalHeight; 
+        p.baseY = p.y;
+      }
+    });
+  }
+  if (typeof neuralNodes !== 'undefined') {
+    neuralNodes.forEach(n => n.y = Math.random() * totalHeight);
+  }
+  if (typeof geomShapes !== 'undefined') {
+    geomShapes.forEach(s => s.y = Math.random() * totalHeight);
+  }
 });
+updateDimensions();
 
 document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY + window.scrollY; });
 document.addEventListener('mousedown', () => { clicking = true; });
@@ -2571,7 +2509,7 @@ document.addEventListener('mouseup', () => { clicking = false; });
 class Particle {
   constructor(x, y, burst = false) {
     this.x = x ?? Math.random() * W;
-    this.y = y ?? Math.random() * H * 3;
+    this.y = y ?? Math.random() * totalHeight;
     this.baseX = this.x;
     this.baseY = this.y;
     this.size = burst ? Math.random() * 4 + 1 : Math.random() * 2.5 + 0.3;
@@ -2620,7 +2558,7 @@ class Particle {
     this.vy *= 0.99;
 
     if (this.x < 0 || this.x > W) this.vx *= -1;
-    if (this.y < 0 || this.y > H * 3) this.vy *= -1;
+    if (this.y < 0 || this.y > totalHeight) this.vy *= -1;
 
     this.pulsePhase += this.pulseSpeed;
     return true;
@@ -2647,7 +2585,7 @@ class Particle {
 class NeuralNode {
   constructor() {
     this.x = Math.random() * W;
-    this.y = Math.random() * H * 3;
+    this.y = Math.random() * totalHeight;
     this.size = Math.random() * 3 + 1;
     this.vx = (Math.random() - 0.5) * 0.3;
     this.vy = (Math.random() - 0.5) * 0.3;
@@ -2659,8 +2597,8 @@ class NeuralNode {
     this.x += this.vx; this.y += this.vy;
     if (this.x < 0) this.x = W;
     if (this.x > W) this.x = 0;
-    if (this.y < 0) this.y = H * 3;
-    if (this.y > H * 3) this.y = 0;
+    if (this.y < 0) this.y = totalHeight;
+    if (this.y > totalHeight) this.y = 0;
   }
 }
 
@@ -2669,7 +2607,7 @@ class GeomShape {
   constructor() { this.reset(); }
   reset() {
     this.x = Math.random() * W;
-    this.y = Math.random() * H * 3;
+    this.y = Math.random() * totalHeight;
     this.size = Math.random() * 50 + 20;
     this.rotation = Math.random() * Math.PI * 2;
     this.rotSpeed = (Math.random() - 0.5) * 0.01;
@@ -2680,7 +2618,7 @@ class GeomShape {
   update() {
     this.rotation += this.rotSpeed;
     this.y -= 0.1;
-    if (this.y < -100) { this.y = H * 3 + 100; this.x = Math.random() * W; }
+    if (this.y < -100) { this.y = totalHeight + 100; this.x = Math.random() * W; }
   }
   draw(scrollY) {
     const dy = this.y - scrollY;
@@ -2754,7 +2692,7 @@ class AuroraWave {
 }
 
 // Init
-const particles = Array.from({length: 600}, () => new Particle());
+const particles = Array.from({length: 1000}, () => new Particle());
 const burstParticles = [];
 const neuralNodes = Array.from({length: 60}, () => new NeuralNode());
 const geomShapes = Array.from({length: 25}, () => new GeomShape());
@@ -2814,6 +2752,13 @@ function drawHoloCircles(scrollY) {
 
 let frame = 0;
 function animate() {
+  if (frame % 60 === 0) {
+    const wrapper = document.getElementById('main-sections-wrapper');
+    totalHeight = Math.max(
+      document.documentElement.scrollHeight,
+      wrapper ? (wrapper.offsetTop + wrapper.scrollHeight) : H * 3
+    );
+  }
   const scrollY = window.scrollY;
   ctx.clearRect(0, 0, W, H);
 
@@ -3049,14 +2994,63 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 // ═══════════════════
 // CONTACT FORM
 // ═══════════════════
-document.querySelector('.btn-send')?.addEventListener('click', () => {
+document.querySelector('.btn-send')?.addEventListener('click', async () => {
   const btn = document.querySelector('.btn-send');
-  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Message Transmitted!';
-  btn.style.background = 'linear-gradient(135deg,#006644,#00ff9f)';
-  setTimeout(() => {
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Transmit Message';
+  const nameEl = document.getElementById('contact-name');
+  const emailEl = document.getElementById('contact-email');
+  const subjectEl = document.getElementById('contact-subject');
+  const messageEl = document.getElementById('contact-message');
+  
+  const name = nameEl?.value.trim();
+  const email = emailEl?.value.trim();
+  const subject = subjectEl?.value.trim();
+  const message = messageEl?.value.trim();
+  
+  if (!name || !email || !message) {
+    alert('Please fill out Name, Email, and Message fields.');
+    return;
+  }
+  
+  const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value;
+  
+  btn.disabled = true;
+  const originalHtml = btn.innerHTML;
+  btn.innerHTML = 'Transmitting...';
+  
+  try {
+    const response = await fetch('/contact/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken
+      },
+      body: JSON.stringify({ name, email, subject, message })
+    });
+    
+    const result = await response.json();
+    if (response.ok && result.status === 'success') {
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Message Transmitted!';
+      btn.style.background = 'linear-gradient(135deg,#006644,#00ff9f)';
+      
+      if (nameEl) nameEl.value = '';
+      if (emailEl) emailEl.value = '';
+      if (subjectEl) subjectEl.value = '';
+      if (messageEl) messageEl.value = '';
+      
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    } else {
+      throw new Error(result.message || 'Transmission failed.');
+    }
+  } catch (error) {
+    alert('Error transmitting message: ' + error.message);
+    btn.innerHTML = originalHtml;
     btn.style.background = '';
-  }, 3000);
+    btn.disabled = false;
+  }
 });
 
 // Section title reveal animation (stagger letters)
@@ -3068,8 +3062,692 @@ document.querySelectorAll('.section-title').forEach(title => {
 console.log('%c⚡ SHLOK PANDEY — AI/ML Engineer Portfolio', 'color:#ff6a00;font-family:monospace;font-size:1.2rem;font-weight:bold;');
 console.log('%c🤖 Built with intelligence, passion, and precision.', 'color:#00ff9f;font-family:monospace;');
 </script>
+
+<!-- Floating Chatbot Widget -->
+<div id="chatbot-container">
+  <button id="chatbot-toggle-btn" title="Ask Aura — Shlok's AI Assistant" style="background: transparent; border: none; box-shadow: none; display: flex; align-items: center; justify-content: center; overflow: visible; padding: 0; outline: none;">
+    <img src="{% static 'images/robot_avatar_nobg.png' %}" alt="Aura" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 106, 0, 0.45));">
+  </button>
+  
+  <div id="chatbot-window" class="hidden">
+    <div id="chatbot-header">
+      <div class="chatbot-title-container">
+        <div class="chatbot-avatar-container" style="display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.03); border: 1.5px solid rgba(255, 106, 0, 0.35); border-radius: 50%; width: 44px; height: 44px; position: relative; overflow: hidden;">
+          <img src="{% static 'images/robot_avatar_nobg.png' %}" alt="Aura Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+          <span class="chatbot-status-dot" style="bottom: -2px; right: -2px;"></span>
+        </div>
+        <div class="chatbot-header-text">
+          <span class="chatbot-title">Aura</span>
+          <span class="chatbot-subtitle">AI Assistant</span>
+        </div>
+      </div>
+      <button id="chatbot-close-btn">&times;</button>
+    </div>
+    <div id="chatbot-messages">
+      <div class="chatbot-message bot-message">
+        Hi! I am Aura, Shlok's AI Assistant. Ask me anything about Shlok's projects, experience, skills, or education!
+      </div>
+    </div>
+    <form id="chatbot-input-form">
+      <input type="text" id="chatbot-input" placeholder="Ask about projects, skills..." autocomplete="off" required>
+      <button type="button" id="chatbot-voice-btn" title="Speak to Assistant">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </button>
+      <button type="submit" id="chatbot-send-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<style>
+/* Chatbot Container styling */
+#chatbot-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10000;
+  font-family: 'Exo 2', 'Inter', system-ui, sans-serif;
+}
+
+/* Toggle Button styling */
+#chatbot-toggle-btn {
+  width: 160px;
+  height: 160px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+#chatbot-toggle-btn::after {
+  display: none;
+}
+
+@keyframes button-pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+#chatbot-toggle-btn:hover {
+  transform: scale(1.08) rotate(5deg);
+}
+
+/* Chat Window styling */
+#chatbot-window {
+  position: absolute;
+  bottom: 90px;
+  right: 0;
+  width: 440px;
+  height: 600px;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(255, 106, 0, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 106, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), visibility 0.3s;
+  transform-origin: bottom right;
+}
+
+#chatbot-window.hidden {
+  opacity: 0;
+  transform: scale(0.8) translate(20px, 20px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Header styling */
+#chatbot-header {
+  background: linear-gradient(180deg, rgba(255, 106, 0, 0.12), transparent);
+  border-bottom: 1px solid rgba(255, 106, 0, 0.15);
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+}
+
+.chatbot-title-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chatbot-avatar-container {
+  position: relative;
+  width: 42px;
+  height: 42px;
+}
+
+.chatbot-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 106, 0, 0.4);
+}
+
+.chatbot-avatar-container .chatbot-status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background-color: #00ff9f;
+  border: 2px solid #08080c;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00ff9f, 0 0 20px #00ff9f;
+  animation: status-pulse 2s infinite ease-in-out;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.chatbot-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chatbot-title {
+  color: #fff;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.chatbot-subtitle {
+  font-size: 0.68rem;
+  color: #00ff9f;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+#chatbot-close-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+#chatbot-close-btn:hover {
+  color: #ff6a00;
+  transform: scale(1.1);
+}
+
+/* Message Area styling */
+#chatbot-messages {
+  flex: 1;
+  padding: 1.4rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for messages */
+#chatbot-messages::-webkit-scrollbar {
+  width: 5px;
+}
+#chatbot-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+#chatbot-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 106, 0, 0.2);
+  border-radius: 10px;
+}
+#chatbot-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 106, 0, 0.4);
+}
+
+/* Individual message styling */
+.chatbot-message {
+  max-width: 82%;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  animation: messageFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.bot-message {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(240, 240, 240, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px 16px 16px 2px;
+  align-self: flex-start;
+}
+
+.user-message {
+  background: linear-gradient(135deg, rgba(255, 106, 0, 0.2), rgba(192, 57, 43, 0.15));
+  color: #fff;
+  border: 1px solid rgba(255, 106, 0, 0.35);
+  border-radius: 16px 16px 2px 16px;
+  align-self: flex-end;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  align-self: center;
+  max-width: 95%;
+  font-size: 0.8rem;
+  border-radius: 10px;
+}
+
+/* Input Form styling */
+#chatbot-input-form {
+  padding: 1rem 1.4rem;
+  border-top: 1px solid rgba(255, 106, 0, 0.15);
+  background: rgba(8, 8, 12, 0.9);
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+#chatbot-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 106, 0, 0.25);
+  border-radius: 20px;
+  padding: 0.7rem 1.1rem;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#chatbot-input:focus {
+  border-color: #ff6a00;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 16px rgba(255, 106, 0, 0.25);
+}
+
+#chatbot-send-btn {
+  background: #ff6a00;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(255, 106, 0, 0.35);
+}
+
+#chatbot-send-btn svg {
+  stroke: #fff;
+}
+
+#chatbot-send-btn:hover {
+  background: #ff7b1a;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(255, 106, 0, 0.5);
+}
+
+#chatbot-voice-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 106, 0, 0.2);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#chatbot-voice-btn svg {
+  stroke: rgba(240, 240, 240, 0.8);
+}
+
+#chatbot-voice-btn:hover {
+  background: rgba(255, 106, 0, 0.12);
+  border-color: rgba(255, 106, 0, 0.4);
+  transform: scale(1.08);
+}
+
+#chatbot-voice-btn.recording {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+  animation: pulse-red 1.5s infinite;
+}
+
+#chatbot-voice-btn.recording svg {
+  stroke: #ef4444;
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  border-bottom-left-radius: 2px;
+  align-self: flex-start;
+  width: fit-content;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@keyframes messageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+  #chatbot-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  #chatbot-window {
+    width: calc(100vw - 2rem);
+    height: 400px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('chatbot-toggle-btn');
+  const closeBtn = document.getElementById('chatbot-close-btn');
+  const chatWindow = document.getElementById('chatbot-window');
+  const form = document.getElementById('chatbot-input-form');
+  const input = document.getElementById('chatbot-input');
+  const messagesContainer = document.getElementById('chatbot-messages');
+  const voiceBtn = document.getElementById('chatbot-voice-btn');
+
+  let recognition = null;
+  let isListening = false;
+  let voiceOutputEnabled = false; // Speak response only if user used voice
+
+  // Toggle chat window open/closed
+  toggleBtn.addEventListener('click', () => {
+    chatWindow.classList.toggle('hidden');
+    if (!chatWindow.classList.contains('hidden')) {
+      input.focus();
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    chatWindow.classList.add('hidden');
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  // Drag and Drop Logic for Chatbot Window
+  const chatbotHeader = document.getElementById('chatbot-header');
+  let isDragging = false;
+
+  chatbotHeader.addEventListener('mousedown', (e) => {
+    if (e.target.closest('#chatbot-close-btn') || e.target.closest('button')) return;
+    
+    // Switch to fixed positioning at current coordinates to enable clean dragging
+    const rect = chatWindow.getBoundingClientRect();
+    chatWindow.style.position = 'fixed';
+    chatWindow.style.bottom = 'auto';
+    chatWindow.style.right = 'auto';
+    chatWindow.style.left = rect.left + 'px';
+    chatWindow.style.top = rect.top + 'px';
+    chatWindow.style.transform = 'none'; // clear CSS animation transforms during drag
+    
+    let shiftX = e.clientX - rect.left;
+    let shiftY = e.clientY - rect.top;
+    
+    isDragging = true;
+    chatbotHeader.style.cursor = 'grabbing';
+    
+    function moveAt(clientX, clientY) {
+      let left = clientX - shiftX;
+      let top = clientY - shiftY;
+      
+      // Ensure widget stays fully within viewport bounds
+      left = Math.max(10, Math.min(left, window.innerWidth - chatWindow.offsetWidth - 10));
+      top = Math.max(10, Math.min(top, window.innerHeight - chatWindow.offsetHeight - 10));
+      
+      chatWindow.style.left = left + 'px';
+      chatWindow.style.top = top + 'px';
+    }
+    
+    function onMouseMove(event) {
+      if (!isDragging) return;
+      moveAt(event.clientX, event.clientY);
+    }
+    
+    document.addEventListener('mousemove', onMouseMove);
+    
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+      chatbotHeader.style.cursor = 'grab';
+      document.removeEventListener('mousemove', onMouseMove);
+    }, { once: true });
+  });
+
+  chatbotHeader.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Real-time Speech-to-Text via Web Speech API (webkitSpeechRecognition)
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = 'en-IN'; // Transcribes English words in English script and Hindi/Hinglish in Roman script
+
+    recognition.onstart = () => {
+      isListening = true;
+      voiceBtn.classList.add('recording');
+      input.placeholder = "Listening... Speak now";
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      input.value = transcript;
+      voiceOutputEnabled = true;
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+    };
+
+    recognition.onerror = (event) => {
+      console.error("Speech Recognition Error:", event.error);
+      input.placeholder = "Error/No speech detected. Try again.";
+      stopListening();
+    };
+
+    recognition.onend = () => {
+      stopListening();
+    };
+
+    function stopListening() {
+      isListening = false;
+      voiceBtn.classList.remove('recording');
+      input.placeholder = "Type your message...";
+    }
+
+    voiceBtn.addEventListener('click', () => {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        try {
+          recognition.start();
+        } catch (err) {
+          console.error("Failed to start SpeechRecognition:", err);
+        }
+      }
+    });
+  } else {
+    voiceBtn.title = "Voice Input not supported in this browser";
+    voiceBtn.style.opacity = "0.5";
+    voiceBtn.style.cursor = "not-allowed";
+  }
+
+  // Voice Synthesis (TTS) - without auto-canceling previous sentences during a stream
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      // Remove markdown chars to make TTS reading cleaner
+      let cleanText = text.replace(/[*#`_\-]/g, ' ').trim();
+      
+      // Format 5+ digit numbers (phone numbers) to be read digit-by-digit
+      cleanText = cleanText.replace(/\b\d{5,}\b/g, (num) => num.split('').join(' '));
+      
+      // Format 4-digit numbers (years like 2026) to be read digit-by-digit
+      cleanText = cleanText.replace(/\b\d{4}\b/g, (num) => num.split('').join(' '));
+      
+      if (!cleanText) return;
+      
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 1.15;
+      utterance.pitch = 1.0;
+      
+      // Auto-detect Hindi voice
+      const voices = window.speechSynthesis.getVoices();
+      const hindiVoice = voices.find(voice => voice.lang.includes('hi') || voice.lang.includes('HI'));
+      if (hindiVoice) {
+        utterance.voice = hindiVoice;
+      } else {
+        utterance.lang = 'hi-IN';
+      }
+      
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  // Handle message send
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    // Cancel any active Speech Synthesis speaking queues when user submits new message
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    // Clear input
+    input.value = '';
+
+    // Append user message
+    appendMessage(text, 'user-message');
+
+    // Append typing indicator
+    const typingIndicator = appendTypingIndicator();
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    const useVoice = voiceOutputEnabled;
+    voiceOutputEnabled = false; // Reset toggle for next message
+
+    try {
+      const response = await fetch('/chatbot/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({ message: text })
+      });
+
+      // Remove typing indicator
+      typingIndicator.remove();
+
+      if (!response.ok) {
+        appendMessage('Sorry, I encountered an error. Please try again.', 'error-message');
+        return;
+      }
+
+      // Append bot message bubble which we will stream text into
+      const botMessageElement = appendMessage('', 'bot-message');
+      
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let fullText = '';
+      let spokenIndex = 0;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value, { stream: true });
+        fullText += chunk;
+        botMessageElement.textContent = fullText;
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        if (useVoice) {
+          // Speak completed sentences in real-time as they stream
+          let remainingText = fullText.slice(spokenIndex);
+          // Split by sentence ending punctuation: . or ? or ! or Hindi ।
+          const sentenceEndRegex = /[.?!।]/;
+          let match = remainingText.match(sentenceEndRegex);
+          while (match) {
+            let sentenceLength = match.index + match[0].length;
+            let sentence = remainingText.slice(0, sentenceLength).trim();
+            if (sentence) {
+              speak(sentence);
+            }
+            spokenIndex += sentenceLength;
+            remainingText = fullText.slice(spokenIndex);
+            match = remainingText.match(sentenceEndRegex);
+          }
+        }
+      }
+
+      // Speak any remaining text that didn't end with a punctuation mark
+      if (useVoice && spokenIndex < fullText.length) {
+        let remaining = fullText.slice(spokenIndex).trim();
+        if (remaining) {
+          speak(remaining);
+        }
+      }
+    } catch (error) {
+      typingIndicator.remove();
+      appendMessage('Could not connect to assistant server. Please check your connection.', 'error-message');
+    }
+
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  });
+
+  function appendMessage(text, className) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `chatbot-message ${className}`;
+    msgDiv.textContent = text;
+    messagesContainer.appendChild(msgDiv);
+    return msgDiv;
+  }
+
+  function appendTypingIndicator() {
+    const indicator = document.createElement('div');
+    indicator.className = 'typing-indicator';
+    indicator.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+    messagesContainer.appendChild(indicator);
+    return indicator;
+  }
+
+  // Helper to get CSRF cookie
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+});
+</script>
+
 </body>
 </html>
+
 
 
 

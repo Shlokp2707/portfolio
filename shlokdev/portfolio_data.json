@@ -1,0 +1,140 @@
+{
+  "personal_details": {
+    "name": "Shlok Pandey",
+    "role": "AI/ML & Agentic AI Engineer & Full-Stack-Webdeveloper",
+    "email": "shlokp2406@gmail.com",
+    "phone": "9450698136",
+    "location": "Barra, Kanpur Nagar, Uttar Pradesh, India",
+    "linkedin": "https://www.linkedin.com/in/shlok-pandey-5a22b2326/",
+    "github": "https://github.com/shlokpandey2406"
+  },
+  "education": [
+    {
+      "institution": "Chhatrapati Sahu Ji Maharaj University",
+      "degree": "B.Tech — Computer Science & Engineering",
+      "duration": "2023 — 2027",
+      "grade": "CPI: 8.88 ",
+      "description": "Active participant in tech fests and coding competitions and other Co-curricular Activities."
+    },
+    {
+      "institution": "SMT H.A Pandya English School ",
+      "degree": "Higher Secondary Education (Class XII)",
+      "grade": "do not mention the grade",
+      "duration": "2019 — 2021",
+      "description": "Strong foundation in Mathematics and Computer Science principles. Developed early programming skills and a passion for problem-solving and artificial intelligence."
+    }
+  ],
+  "skills": {
+    "frameworks_and_tools": [
+      "LangChain",
+      "LangGraph",
+      "LangSmith",
+      "ChromaDB",
+      "Django",
+      "MySQL",
+      "OpenCV",
+      "YOLOv8n",
+      "Streamlit",
+      "Tailwind CSS,React-Js"
+    ],
+    "core": [
+      "Machine Learning",
+      "Deep Learning",
+      "Agentic AI",
+      "Retrieval-Augmented Generation (RAG)",
+      "Audio Processing (Melspectrogram)"
+    ],
+    "Tools": [
+      "numpy",
+      "pandas",
+      "matplotlib",
+      "scikit-learn",
+      "Keras",
+      "tensorflow",
+      "Git",
+      "Github",
+      "Html",
+      "css",
+      "Streamlit",
+      "colab",
+      "llm-models",
+      "rag",
+      "vector-db"
+    ]
+  },
+  "projects": [
+    {
+      "title": "Smart Home Ear (Audio Security System)",
+      "type": "Featured • Agentic AI",
+      "description": "Smart Home Ear is an AI-powered audio security system that detects off-screen danger sounds (e.g. gunshots, glass breaking, sirens) in real time and alerts users instantly by sending email automatically. This system takes microphone input, ignores silence and background noise, and flags occurrences of threats.",
+      "tech_stack": [
+        "LangChain",
+        "Hugging Face models (Mistral)",
+        "Django",
+        "Deep learning model",
+        "SendGrid",
+        "MySQL",
+        "Melspectrogram"
+      ],
+      "contributions": "Designed sound detection thresholds using Melspectrogram data, trained deep learning classification models for threat audio signatures, and integrated SendGrid APIs for real-time alerting."
+    },
+    {
+      "title": "Swimming Pool Management",
+      "type": "Full-Stack Project",
+      "description": "Developed a full-stack Swimming Pool Management System with user registration/login, membership plan selection, trainer management, and digital membership pass generation.",
+      "tech_stack": [
+        "Django (ORM)",
+        "MySQL",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
+      "contributions": "Designed the database schema, handled authentication, implemented membership passes generation, and built interactive interfaces using Tailwind CSS and JavaScript."
+    },
+    {
+      "title": "AI Chatbot with RAG-Based Learning and Tool Integration",
+      "type": "RAG System",
+      "description": "Built an intelligent chatbot featuring persistent memory, thread-based conversation management, and real-time streaming responses. Integrated a Retrieval-Augmented Generation (RAG) system for knowledge learning and external tools like news search.",
+      "tech_stack": [
+        "LangChain",
+        "LangGraph",
+        "LangSmith",
+        "Chroma",
+        "Hugging Face models (Mistral)",
+        "MySQL",
+        "Streamlit",
+        "RAG",
+        "Tool Integration"
+      ],
+      "contributions": "Implemented agent workflows using LangGraph, indexed content in Chroma vector database for RAG queries, managed stateful chats, and integrated external search tools."
+    },
+    {
+      "title": "Helmet Detection",
+      "type": "Image Processing",
+      "description": "Developed an AI-powered Helmet Detection System using a customized YOLOv8 model trained on traffic datasets to detect and track riders without helmets in real-time, helping improve road safety and traffic monitoring.",
+      "tech_stack": [
+        "Django",
+        "OpenCV",
+        "YOLOv8n",
+        "Tailwind CSS"
+      ],
+      "contributions": "Trained custom YOLOv8 detection models, built OpenCV pipelines for processing real-time video feeds, and integrated predictions into a Django dashboard."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Hackshodh Finalist",
+      "date": "30 Jan 2026",
+      "description": "Selected as a finalist in HackShodh for developing “Smart Home Ear”, an AI-powered audio security system that detects danger sounds in real time and sends instant email alerts."
+    },
+    {
+      "title": "Hackathon Champion",
+      "date": "12 Feb 2025",
+      "description": "Won First Prize in a Frontend Development Competition conducted at CSJM University by developing “Bharat Bazar”, an e-commerce website featuring advanced styling, animations, and interactive particle effects."
+    },
+    {
+      "title": "Core Team Member & Session Host (ICSCIS 2026)",
+      "date": "2026",
+      "description": "Served as a Core Team Member and Session Host, managing and coordinating offline sessions throughout the 2-day event for the International Conference on Sustainable Computing and Intelligent Systems."
+    }
+  ]
+}
